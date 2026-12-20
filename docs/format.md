@@ -1,11 +1,11 @@
 # Encoding format
 
-QUBIT uses a shared nonnegative integer `N`. For fixed key and nonce, each
-canonical representation supports rank and unrank, subject to implementation
-limits. The representation is the **full sequence**, including its length,
-rather than the last board state. Formatting aliases are normalized.
+Every QUBIT encoding has a shared nonnegative integer `N`. With the same key
+and nonce, ranking gives you the integer; unranking gives you the sequence
+back, within the implementation limits. The **full sequence** and its length
+are part of the code. Equivalent spellings of notation are normalized.
 
-## Finite sequences
+## Turning a sequence into a number
 
 For a positive remaining rank `x` and radix `r >= 1`, select digit
 `d = (x - 1) mod r`, then replace `x` by `floor((x - 1) / r)`. Repeat
@@ -48,12 +48,11 @@ keys (PBKDF2-SHA256, 220,000 iterations, random 16-byte salt, random 12-byte IV)
 The authenticated ciphertext is the rank carried by the score. Its style is
 fixed independently of the input. See [security](../SECURITY.md).
 
-## Scope
+## Limits and compatibility
 
-The codec limits a history to 5,000 chess plies or cube turns, 2,000 raw music
+QUBIT currently supports histories of up to 5,000 chess plies or cube turns, 2,000 raw music
 events, and 24,000 encoded score symbols. Practical performance depends on
-message size and device. The source is authoritative for ordered tables,
-normalization and metadata details. v6.3 preserves earlier Raw, Text, chess,
+message size and device. For the exact ordering of tables, normalization rules and metadata, see the source. v6.3 preserves earlier Raw, Text, chess,
 cube, music and MIDI formats; the new Physics header requires v6.3.
 
 ## Tests
