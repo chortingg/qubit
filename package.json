@@ -2,7 +2,7 @@
   "name": "qubit-encoding",
   "version": "6.3.0",
   "private": true,
-  "description": "A reversible translator between equations, text, chess, cube moves and music.",
+  "description": "Translate between maths, chess, Rubik's cube moves and music.",
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.cjs",
