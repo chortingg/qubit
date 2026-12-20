@@ -17,10 +17,10 @@ Here n runs from 1 to the length of the vector a. Coefficients are real and
 dimensionless. Lengths, frequencies and physical scales are understood as
 shown in the context line below each equation. Every model has a fixed
 dimensional structure. The context line is explanatory and is not part of
-the code. The formula AND the entire ordered coefficient vector are the code.
-The models are formal parameterizations; their suitability for a specific
-physical experiment depends on domain, boundary conditions and parameters.
-They do not certify a physical prediction or solve the underlying equations.
+the code. The code is the formula together with the entire ordered coefficient vector.
+These are parameterized equations. For a particular physical problem, you
+still need to choose suitable parameters, a domain and boundary conditions,
+and solve the equation separately.
 
 Choose a named entry and click Load. You can edit a model's coefficients
 between −5 and 4.99 inclusive (multiples of 0.01) or extend its vector. At
@@ -57,8 +57,8 @@ canonical Physics expression. Every supported canonical expression returns
 one integer. Different canonical strings may describe algebraically
 equivalent physical models (for example, coefficient lists ending in zero).
 The bijection applies to canonical notation, including the full ordered list.
-The code must retain all coefficients and their order. No hidden N field is
-used. Practical length limits in the other universes still apply.
+The formula and all coefficients in their original order are sufficient to
+recover N. Practical length limits in the other universes still apply.
 
 Format version
 --------------
