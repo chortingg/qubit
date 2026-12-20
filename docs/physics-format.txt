@@ -1,0 +1,78 @@
+QUBIT 6.3 — PHYSICS MODE (format 1)
+
+The three Math views
+--------------------
+Raw: original recursive canonical math syntax.
+Physics: a collection of 20 fixed laws and 16 indexed parameterized models.
+Text: all finite supported UTF-16 strings.
+Each view ranks and unranks the same nonnegative integer N. Switching views
+preserves N exactly. The chess, cube and music rank functions are unchanged.
+
+Physics models
+--------------
+Model equations are dimensional forms, such as
+  Eᵧ(x,t) = E₀ ∑ₙ aₙ cos(n(kx−ωt))
+  a = (0.8, −0.35, 0.12, 0.05)
+Here n runs from 1 to the length of the vector a. Coefficients are real and
+dimensionless. Lengths, frequencies and physical scales are understood as
+shown in the context line below each equation. Every model has a fixed
+dimensional structure. The context line is explanatory and is not part of
+the code. The formula AND the entire ordered coefficient vector are the code.
+The models are formal parameterizations; their suitability for a specific
+physical experiment depends on domain, boundary conditions and parameters.
+They do not certify a physical prediction or solve the underlying equations.
+
+Choose a named entry and click Load. You can edit a model's coefficients
+between −5 and 4.99 inclusive (multiples of 0.01) or extend its vector. At
+least one coefficient is required. The interface accepts whitespace variants,
+ASCII or Unicode minus, and selected aliases such as E=mc^2. The result is
+canonicalized to the exact output syntax. For arbitrary equations outside
+these templates, use Raw or Text.
+
+Rank/unrank proof
+-----------------
+All laws and model templates are in fixed ordered tables in index.html.
+Let L=20, F=16, B=1000 and S=891675291858 (the original Raw Schrödinger
+equation rank). Swap ranks 1 and S to align the Schrödinger example across
+Raw and Physics. This involution maps external N to internal r, and back.
+
+If r < L, r selects a distinct fixed law. Otherwise write
+  r-L = Fq + j,  0 <= j < F.
+The model index is j. Encode the positive integer z=q+1 in bijective base B:
+  d_i = (z-1) mod B,
+  z   = floor((z-1)/B),
+until z=0. Starting with i=1, write a_i=(d_i-500)/100.
+Consequently a is a nonempty finite sequence with exactly 1,000 possible
+values per coefficient. The digit order is least significant first.
+
+Inverse:
+  d_i = 100 a_i + 500.
+Starting with 0, visit the ordered digits in reverse, updating
+  z <- Bz + d_i + 1.
+Then r=L+F(z-1)+j. Apply the same rank swap to recover N.
+
+Uniqueness follows from Euclidean division, the distinct templates, and the
+bijective-base expansion. Every possible nonnegative integer has a unique
+canonical Physics expression. Every supported canonical expression returns
+one integer. Different canonical strings may describe algebraically
+equivalent physical models (for example, coefficient lists ending in zero).
+The bijection applies to canonical notation, including the full ordered list.
+The code must retain all coefficients and their order. No hidden N field is
+used. Practical length limits in the other universes still apply.
+
+Format version
+--------------
+The table ordering and coefficient alphabet are versioned and must stay fixed
+for compatibility. For complete definitions and context, the PHYSICS_LAWS
+and PHYSICS_MODELS tables are embedded in index.html. Earlier QUBIT editions
+can use the Raw/Text outputs and original chess, cube and music streams.
+The new Physics mode and Physics-mode MIDI header require QUBIT 6.3.
+
+Tests
+-----
+10,000 consecutive ranks and 1,000 generated ranks up to 4,096 bits were
+encoded and decoded in an offline Chromium instance. All 36 UI examples and
+coefficient edge cases were exercised. The earlier 910 score round trips,
+full interactive regression, Physics regular and encrypted MIDI import/export,
+legacy MIDI import, and mobile emulation all passed. Native Safari hardware
+remains untested. 

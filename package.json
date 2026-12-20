@@ -1,0 +1,15 @@
+{
+  "name": "qubit-encoding",
+  "version": "6.3.0",
+  "private": true,
+  "description": "A reversible translator between equations, text, chess, cube moves and music.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "check": "node scripts/build.cjs --check",
+    "test": "node scripts/build.cjs --check && node tests/physics.cjs && node tests/interaction.cjs && node tests/music.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
