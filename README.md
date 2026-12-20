@@ -1,32 +1,42 @@
 # QUBIT
 
-Translate between equations, text, chess moves, Rubik's cube turns and music.
+What does a game of chess sound like? What does the Schrödinger equation look like on a Rubik's cube?
 
-Started with the Schrödinger equation and a Rubik's cube. Somewhere along the way, the Bongcloud got a soundtrack.
+QUBIT started with those sorts of questions. It translates between equations (or text), chess games, cube algorithms and music, in either direction.
+
+**[Play with QUBIT ↗](https://chortingg.github.io/qubit/)**
 
 ![QUBIT](docs/screenshot.png)
 
 ## Try it
 
-[Open QUBIT](https://chortingg.github.io/qubit/).
+- Play a few chess moves or turn the cube. Watch the other three panels follow.
+- Type an equation, or switch to Text to encode a message.
+- Play the harpsichord or listen to the score. Try the Double Bongcloud if you're feeling particularly reckless.
 
-Or open `index.html` in a browser. No build or server required.
+You can also import the [example MIDI files](examples/) with the public demo key `qubit-demo`.
 
-Play chess, turn the cube, play the keyboard, or enter an equation. The other views update as you go. Switch between **Raw**, **Physics**, and **Text** to see the same code in a different form.
-
-Try Double Bongcloud from the score menu. Or import one of the [example MIDI files](examples/), using the public key `qubit-demo`.
+Everything runs in your browser, including offline if you download and open `index.html`.
 
 ## How it works
 
-Each supported representation ranks to a natural number, and each view can recover its canonical representation from that number. The chess and cube codes are complete move sequences. Music has both a raw note/chord representation and a reversible four-voice score.
+At the centre of QUBIT is an integer: `N`. Each of the four systems can turn a complete sequence into an integer and recover the sequence from that integer.
+
+For example, a chess game has a certain number of legal moves at every turn. Ordering those moves gives us a mixed-radix number system. The cube, musical notes and equations have their own number systems. The shared integer is how they translate into each other.
+
+The full move or note history matters. A final cube or chess position can be reached in many ways. Keep the sequence, key and nonce if you want to reverse an encoding.
+
+The score is a separate reversible musical arrangement, with an option to export an encrypted MIDI file.
+
+For the maths and implementation details:
 
 - [Encoding format](docs/format.md)
 - [Physics grammar](docs/physics-format.txt)
 - [Security notes](SECURITY.md)
 
-## Develop
+## Run locally
 
-The app is plain HTML, CSS and JavaScript. The source is in `src/`; the standalone `index.html` embeds the source and assets.
+Plain HTML, CSS and JavaScript. The source lives in `src/`; the build packs everything into a single `index.html`.
 
 ```sh
 npm install
@@ -35,8 +45,8 @@ npm run build
 npm test
 ```
 
-Linux CI may need `npx playwright install --with-deps chromium`. Set `CHROMIUM_PATH` to use an existing Chromium executable. The tests run in an offline browser context and cover the round trips, controls, MIDI import/export and mobile layout.
+On Linux, use `npx playwright install --with-deps chromium` if dependencies are missing. Set `CHROMIUM_PATH` to use an existing Chromium installation. Tests cover round trips, controls, MIDI import/export and mobile layout in an offline browser context.
 
 ## Licence
 
-[MIT](LICENSE) for the original code. The bundled engine, artwork, samples and opening data have their own licences; see [credits](NOTICE.md).
+[MIT](LICENSE) for QUBIT's original code. See [credits](NOTICE.md) for the licences of the chess engine, artwork, samples and opening data.
